@@ -100,6 +100,7 @@ def page(title, description, body, *, extra_class=""):
 {body}
 <div class="links">
     <a href="index.html">Home</a>
+    <a href="https://apps.apple.com/app/apple-store/id6807166709?pt=128443983&amp;ct=github-pages-footer&amp;mt=8">App Store</a>
     <a href="privacy.html">Privacy</a>
     <a href="terms.html">Terms</a>
     <a href="support.html">Support</a>
@@ -198,6 +199,7 @@ def index_page():
     <img class="app-icon" src="icon.png" alt="{APP_NAME} app icon">
     <h1>{APP_NAME}</h1>
     <p class="tagline">{html.escape(TAGLINE)}</p>
+    <p class="tagline"><a href="https://apps.apple.com/app/apple-store/id6807166709?pt=128443983&amp;ct=github-pages-hero&amp;mt=8">Get Foredeck on the App Store</a> · <a href="https://foredeck.slonix.dev/">foredeck.slonix.dev</a></p>
 </div>
 
 <div class="container">
