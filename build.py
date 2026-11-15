@@ -187,6 +187,18 @@ FEATURES = [
 ]
 
 
+REDIRECT_HOME = """<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<title>Foredeck — moved to foredeck.slonix.dev</title>
+<link rel="canonical" href="https://foredeck.slonix.dev/">
+<meta http-equiv="refresh" content="0; url=https://foredeck.slonix.dev/">
+<meta name="robots" content="noindex">
+</head><body>
+<p>Foredeck now lives at <a href="https://foredeck.slonix.dev/">foredeck.slonix.dev</a>.</p>
+</body></html>
+"""
+
+
 def index_page():
     features = "\n".join(
         f'<div class="feature"><div class="feature-icon">{icon}</div>'
@@ -240,6 +252,12 @@ def index_page():
     </div>
 </div>
 """
+    # The product site moved to https://foredeck.slonix.dev (2026-11-15). The
+    # legal pages stay here as the source the landing mirrors; the home page
+    # forwards to the new site.
+    (HERE / "index.html").write_text(REDIRECT_HOME)
+    print("  index.html  (redirect to foredeck.slonix.dev)")
+    return
     (HERE / "index.html").write_text(
         page(f"{STORE_NAME} — {TAGLINE}",
              f"{APP_NAME} is a Kubernetes console for iPhone and iPad: live resource "
