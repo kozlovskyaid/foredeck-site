@@ -11,12 +11,23 @@ edit, and the divergence is invisible until a reviewer finds it.
 """
 
 import html
+import os
 import pathlib
 import re
 import sys
 
 HERE = pathlib.Path(__file__).parent
-LEGAL = HERE.parent / "foredeck" / "Foredeck" / "Settings" / "LegalTexts.swift"
+# The app checkout beside this one; FOREDECK_REPO points at another one (a
+# worktree whose policy is ahead of master).
+APP_REPO = pathlib.Path(os.environ.get("FOREDECK_REPO", HERE.parent / "foredeck"))
+LEGAL = APP_REPO / "Foredeck" / "Settings" / "LegalTexts.swift"
+
+# Site-only lines put at the top of a section. The site serves every version
+# at once, so a section about something a newer version added says from which
+# version it applies — the page stays true while an older one is still live.
+SINCE_VERSION = {
+    "Ad measurement (Kochava), only with two yeses": "1.9",
+}
 
 APP_NAME = "Foredeck"
 STORE_NAME = "Foredeck — Kubernetes Console"
@@ -154,6 +165,9 @@ def legal_page(filename, heading, sections, description):
              '<a class="back" href="index.html">&larr; Back to Foredeck</a>']
     for title, body in sections:
         parts.append(f"<h2>{html.escape(title)}</h2>")
+        if title in SINCE_VERSION:
+            body = (f"From version {SINCE_VERSION[title]} of the app; earlier "
+                    f"versions contain no such code.\n\n{body}")
         parts.append(f"<p>{html.escape(body)}</p>")
     parts.append("</div></div>")
     (HERE / filename).write_text(
@@ -389,7 +403,7 @@ container and port-forward are the two most asked for, and both are on the way.<
 
 
 if __name__ == "__main__":
-    print(f"Building from {LEGAL.relative_to(HERE.parent)}")
+    print(f"Building from {LEGAL}")
     index_page()
     legal_page("privacy.html", "Privacy Policy", parse_sections("privacyPolicy"),
                f"How {APP_NAME} handles your information: everything stays on your "
