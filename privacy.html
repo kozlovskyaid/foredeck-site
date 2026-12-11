@@ -72,7 +72,7 @@ a { color: #0b7fa0; }
 <div class="container"><div class="card legal">
 <a class="back" href="index.html">&larr; Back to Foredeck</a>
 <h2>The short version</h2>
-<p>Foredeck is a client for Kubernetes clusters you already have access to. It runs on your device and talks to the API servers of clusters you added yourself — and, for Foredeck Pro, to the App Store and RevenueCat, which keep track of your purchase. If you allow it, it also sends anonymous usage statistics to Amplitude and — only if you also allow tracking when iOS asks — tells Kochava whether an ad led you to install it. Nothing from your clusters is ever part of either, and you can switch both off in Settings at any time.
+<p>Foredeck is a client for Kubernetes clusters you already have access to. It runs on your device and talks to the API servers of clusters you added yourself — and, for Foredeck Pro, to the App Store and RevenueCat, which keep track of your purchase. If you allow it, it also sends anonymous usage statistics to Amplitude and tells Meta — and, only if you also allow tracking when iOS asks, Kochava — whether one of our ads led you to install it. Nothing from your clusters is ever part of either, and you can switch both off in Settings at any time.
 
 Everything Foredeck stores about your clusters — the list of clusters, their addresses, their credentials, your preferences — stays on this device.</p>
 <h2>What Foredeck stores on your device</h2>
@@ -98,7 +98,7 @@ The token, key or sign-in is kept in the iOS Keychain on this device, used only 
 
 Google user data. When you sign in with Google, Foredeck requests the &quot;See, edit, configure and delete your Google Cloud data&quot; permission (scope cloud-platform) and your email address. It uses them only to list the Google Cloud projects and Google Kubernetes Engine clusters your account can see, and to open the clusters you choose, acting with exactly the permissions your account has in IAM and in the cluster. Your email address is shown in the app so you can tell which account a cluster belongs to. Foredeck does not read, store or send any other Google data; it creates, changes or deletes something in a cluster only when you tell it to. The data received from Google is kept on your device, is not transferred to the developer or anyone else, is not used for advertising, and is not used to train AI or machine-learning models. Foredeck&#x27;s use and transfer of information received from Google APIs adheres to the Google API Services User Data Policy, including the Limited Use requirements. You can revoke Foredeck&#x27;s access at any time at myaccount.google.com/permissions.</p>
 <h2>Usage statistics, only if you allow them</h2>
-<p>On first launch Foredeck asks whether it may send anonymous usage statistics (the same card asks about ad measurement, described in the next section; Choose… answers each one on its own). Nothing is sent, and the analytics component is not even started, until you choose Allow; you can change your answer at any time in Settings → Privacy.
+<p>On first launch Foredeck asks whether it may send anonymous usage statistics (the same card asks about ad measurement, described in the next two sections; Choose… answers each one on its own). Nothing is sent, and the analytics component is not even started, until you choose Allow; you can change your answer at any time in Settings → Privacy.
 
 If you allow it, Foredeck sends Amplitude, Inc. (USA) events such as: the paywall was shown, a plan was bought, a cluster was added from a kubeconfig, a connection succeeded or failed, logs or a shell were opened, a session lasted between five and twenty minutes. Properties are chosen from fixed lists, and counts and durations are sent only as ranges. With each event go the app version, the iOS version, the device model, the language and the country from your device&#x27;s region setting, and a random identifier made on your device.
 
@@ -108,7 +108,7 @@ Why: to learn which features are worth building and where people get stuck conne
 <h2>Ad measurement (Kochava), only with two yeses</h2>
 <p>From version 1.9 of the app; earlier versions contain no such code.
 
-Foredeck can tell us whether one of our own ads — in Apple Ads, on Facebook, Instagram or TikTok — led you to install it. This needs two yeses from you: &quot;Ad measurement&quot; on the first-launch card or in Settings → Privacy, and Allow when iOS asks whether Foredeck may track you. Without both, the measurement code is never started and nothing is sent. iOS does not ask straight after the first-launch card, but the next time you open Foredeck; turning the switch on in Settings asks at once.
+Foredeck can tell us whether one of our own ads — in Apple Ads, on Facebook, Instagram or TikTok — led you to install it. Kochava&#x27;s part needs two yeses from you: &quot;Ad measurement&quot; on the first-launch card or in Settings → Privacy, and Allow when iOS asks whether Foredeck may track you. Without both, Kochava&#x27;s code is never started and nothing is sent to Kochava. Meta&#x27;s part, in the next section, needs only the first. iOS does not ask straight after the first-launch card, but the next time you open Foredeck; turning the switch on in Settings asks at once.
 
 If you say yes to both, the Kochava software in the app sends Kochava, Inc.:
 
@@ -125,20 +125,42 @@ If the install came from an ad, Kochava tells that ad network (Apple, Meta or Ti
 Kochava, Inc. (Sandpoint, Idaho, United States) processes this data on our behalf and keeps install records for as long as our Kochava account exists, so that a reinstall is not counted as a new install. The data is transferred to the United States under the EU–US and Swiss–US Data Privacy Framework. Kochava&#x27;s privacy information: kochava.com/privacy-policy.
 
 Why: to learn which ads work. The legal basis is your consent (Article 6(1)(a) GDPR). You can withdraw it at any time: switch off Ad Measurement in Settings → Privacy, which stops the measurement and deletes what it stored on your device, or turn off tracking for Foredeck in the iOS Settings app. To have the data Kochava already holds deleted, write to us at the address below.</p>
+<h2>Ad measurement (Meta)</h2>
+<p>From version 1.12 of the app; earlier versions contain no such code.
+
+If you turn on &quot;Ad measurement&quot; on the first-launch card or in Settings → Privacy, Foredeck also uses Meta&#x27;s own software (the Facebook SDK) to tell Meta that the app was installed and opened, so that Meta can count the installs that came from our ads on Facebook and Instagram. This part does not need the tracking permission iOS asks for.
+
+It sends Meta:
+
+• that Foredeck was installed and opened, with a random identifier the Meta software creates on your device;
+
+• your device&#x27;s advertising identifier (IDFA) — only if you also allow tracking when iOS asks. Without that permission the events go without it, marked as not to be used for tracking, and Meta counts them only in aggregate (Aggregated Event Measurement);
+
+• the app&#x27;s name and version, and device details: device model, iOS version, language, time zone, screen size, number of processor cores, storage size and free space, and mobile carrier name;
+
+• your IP address, which Meta uses for measurement and for a general location;
+
+• if the Meta software itself crashes, a report of that crash.
+
+It never sends anything from your clusters — names, addresses, namespaces, objects, YAML, logs, commands or credentials — nor your purchases, the screens you open, or anything else you do in the app beyond opening it.
+
+The data is received by Meta Platforms Ireland Limited (Dublin, Ireland) if you are in the EU/EEA, the UK or Switzerland, and by Meta Platforms, Inc. (Menlo Park, California, United States) elsewhere. Meta processes it under its Business Tools Terms, to measure our ads and, as Meta&#x27;s own policy describes, to improve its advertising systems. It may be transferred to the United States under the EU–US Data Privacy Framework or the European Commission&#x27;s Standard Contractual Clauses, and is kept under Meta&#x27;s own retention rules. Meta&#x27;s privacy policy: facebook.com/privacy/policy. The data is not sold.
+
+Why: to learn which ads work. The legal basis is your consent (Article 6(1)(a) GDPR). You can withdraw it at any time by switching off Ad Measurement in Settings → Privacy: Foredeck then stops sending to Meta and deletes the Meta software&#x27;s identifier and unsent events on your device. To have the data Meta already holds deleted, write to us at the address below.</p>
 <h2>Diagnostics</h2>
 <p>Foredeck writes to the system log through Apple&#x27;s unified logging, which stays on your device unless you deliberately capture and share a sysdiagnose. Values that could identify your infrastructure are marked private and are redacted in those logs.
 
 The developer has no way to see any of it.</p>
 <h2>Others involved</h2>
-<p>Foredeck contains no advertising. Its third-party code is a YAML parser and a terminal emulator, which run on your device; the RevenueCat SDK, which handles purchases as described above under RevenueCat&#x27;s own privacy policy (revenuecat.com/privacy); the Amplitude SDK, which sends usage statistics only if you allow it; and the Kochava SDK, which is started only if you allow both ad measurement and tracking — all as described above.
+<p>Foredeck contains no advertising. Its third-party code is a YAML parser and a terminal emulator, which run on your device; the RevenueCat SDK, which handles purchases as described above under RevenueCat&#x27;s own privacy policy (revenuecat.com/privacy); the Amplitude SDK, which sends usage statistics only if you allow it; the Meta (Facebook) SDK, which is started only if you allow ad measurement; and the Kochava SDK, which is started only if you allow both ad measurement and tracking — all as described above.
 
 Apple provides the App Store and TestFlight and independently collects the information described in Apple&#x27;s own privacy policy — for example, whether the app was downloaded or crashed. The developer receives only aggregate figures.</p>
 <h2>Your rights and how to reach us</h2>
-<p>Information about your clusters lives only on your own device: remove a cluster, or delete the app, to erase it. To have your purchase record removed from RevenueCat, email us your Foredeck ID (Settings → Foredeck Pro). Usage statistics carry no identifier we could match to you; switching them off in Settings deletes the random one on your device, and anything already sent expires at Amplitude within a year. Switching ad measurement off deletes what Kochava stored on your device; to have what Kochava already received deleted, write to us and we will pass the request on.
+<p>Information about your clusters lives only on your own device: remove a cluster, or delete the app, to erase it. To have your purchase record removed from RevenueCat, email us your Foredeck ID (Settings → Foredeck Pro). Usage statistics carry no identifier we could match to you; switching them off in Settings deletes the random one on your device, and anything already sent expires at Amplitude within a year. Switching ad measurement off deletes what Meta and Kochava stored on your device; to have what they already received deleted, write to us and we will pass the request on.
 
 Questions about this policy: kozlovskyaid@icloud.com.
 
-Last updated: 7 December 2026. Material changes will appear here and in a release note.</p>
+Last updated: 11 December 2026. Material changes will appear here and in a release note.</p>
 </div></div>
 <div class="links">
     <a href="index.html">Home</a>

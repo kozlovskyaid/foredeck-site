@@ -27,6 +27,7 @@ LEGAL = APP_REPO / "Foredeck" / "Settings" / "LegalTexts.swift"
 # version it applies — the page stays true while an older one is still live.
 SINCE_VERSION = {
     "Ad measurement (Kochava), only with two yeses": "1.9",
+    "Ad measurement (Meta)": "1.12",
 }
 
 APP_NAME = "Foredeck"
